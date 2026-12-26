@@ -10,7 +10,7 @@ All notable changes to this project are documented here. Versions follow a simpl
 - Per-skill README files and a bilingual root README with installation and verification steps.
 - `PROVENANCE.md` and `CREDITS.md` recording upstream sources, copyright notices and licenses.
 - Upstream MIT license for `Yvainekuozyx-la/lceda-pro-skills` preserved in both verbatim LCEDA skills.
-- CI workflow covering Node tests on Ubuntu/Windows, Python syntax/help checks and PowerShell syntax checks.
+- CI workflow covering the upstream LCEDA Node tests on Windows (their target platform), Python syntax/help checks and PowerShell syntax checks.
 - Issue forms and pull request template for community contributions.
 - Demo screenshot generated from the repository's offline verification results.
 

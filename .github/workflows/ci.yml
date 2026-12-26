@@ -15,7 +15,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        # The upstream LCEDA skills target the Windows desktop CLI; one upstream
+        # test asserts a Windows-style explicit --cli path, so run on Windows.
+        os: [windows-latest]
         node: [20, 24]
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +37,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install pdf-parser dependencies
+        run: python -m pip install pdfplumber pypdf
       - name: Compile Python scripts
         run: |
           python -m py_compile skills/pdf-parser/scripts/pdf_parser_v2.py skills/embedded-stall-diagnosis/scripts/read-progress.py
