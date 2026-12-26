@@ -46,6 +46,8 @@ jobs:
         run: |
           python skills/pdf-parser/scripts/pdf_parser_v2.py --help > /dev/null
           python skills/embedded-stall-diagnosis/scripts/read-progress.py --help > /dev/null
+      - name: Test embedded-stall-diagnosis
+        run: python -m unittest discover -s skills/embedded-stall-diagnosis/test -v
 
   powershell-syntax:
     name: PowerShell syntax
