@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  node-tests:
+    name: Node tests (${{ matrix.os }}, Node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [20, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Test lceda-online-edit
+        run: node --test skills/lceda-online-edit/test/lceda-ctl.test.mjs
+      - name: Test lceda-pcb-review
+        run: node --test skills/lceda-pcb-review/test/review-pipeline.test.mjs
+
+  python-checks:
+    name: Python checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compile Python scripts
+        run: |
+          python -m py_compile skills/pdf-parser/scripts/pdf_parser_v2.py skills/embedded-stall-diagnosis/scripts/read-progress.py
+      - name: Check CLI help
+        run: |
+          python skills/pdf-parser/scripts/pdf_parser_v2.py --help > /dev/null
+          python skills/embedded-stall-diagnosis/scripts/read-progress.py --help > /dev/null
+
+  powershell-syntax:
+    name: PowerShell syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse PowerShell helper scripts
+        shell: pwsh
+        run: |
+          $failed = $false
+          foreach ($file in Get-ChildItem 'skills/easyeda-schematic-qa/scripts' -Filter '*.ps1') {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($file.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              $errors | ForEach-Object { Write-Error $_.Message }
+              $failed = $true
+            } else {
+              Write-Host "OK: $($file.Name)"
+            }
+          }
+          if ($failed) { exit 1 }

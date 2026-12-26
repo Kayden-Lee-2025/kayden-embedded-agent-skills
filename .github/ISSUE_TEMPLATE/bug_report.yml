@@ -1,0 +1,53 @@
+name: Bug report / 问题报告
+description: Report a bug, wrong output, or documentation problem in one of the skills
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Before posting, remove secrets, private IPs, serial numbers, customer/project names and vendor PDFs.**
+        提交前请删除密钥、内网 IP、序列号、客户/项目名称和厂商 PDF。
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Affected skill / 受影响的 skill
+      options:
+        - lceda-online-edit
+        - lceda-pcb-review
+        - easyeda-schematic-qa
+        - embedded-stall-diagnosis
+        - pdf-parser
+        - repository / CI / docs
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 问题描述
+      description: Describe the bug and its impact.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps or command to reproduce / 复现步骤或命令
+      render: shell
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual / 期望与实际结果
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment and versions / 环境与版本
+      description: OS, Node/Python, DSH/Claude/Codex, JLCEDA/EasyEDA or device/firmware version if relevant
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check / 隐私检查
+      options:
+        - label: I removed secrets, private IPs, serial numbers, customer/project data and vendor PDFs.
+          required: true

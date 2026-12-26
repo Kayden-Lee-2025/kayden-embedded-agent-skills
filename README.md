@@ -1,8 +1,17 @@
 # Kayden's Embedded & EDA Agent Skills
 
+[![CI](https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-2ea44f.svg)](https://agentskills.io/)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-skill-4d6bfe.svg)](https://github.com/deepseek-ai/DeepSeek-Harness)
+
 A curated collection of practical [Agent Skills](https://agentskills.io/) for embedded firmware debugging and JLCEDA Pro / EasyEDA Pro workflows. Most skills are ports or adaptations; see [PROVENANCE.md](PROVENANCE.md) for the verified origin of every skill.
 
 一套面向嵌入式固件调试和嘉立创 EDA 专业版（JLCEDA Pro / EasyEDA Pro）工作流的 Agent Skills 集合，来自真实项目和调试现场的实践总结。
+
+![Demo: offline verification output](assets/demo.png)
+
+*Demo image generated from the actual offline test results in this repository (2026-12-26): 10/10 LCEDA online-edit tests and 9/9 LCEDA PCB review tests passed.*
 
 > These are community skills, not official EasyEDA, JLCEDA, ITECH or other vendor products. Product names and trademarks belong to their respective owners.
 
@@ -16,7 +25,40 @@ A curated collection of practical [Agent Skills](https://agentskills.io/) for em
 | [embedded-stall-diagnosis](skills/embedded-stall-diagnosis/README.md) | Diagnose intermittent MCU stalls and watchdog-like faults without perturbing timing: progress timelines, watchpoints, RAM ring buffers and gap arithmetic | Python 3, `arm-none-eabi-gdb`, OpenOCD for the helper script |
 | [pdf-parser](skills/pdf-parser/README.md) | Turn technical PDFs (datasheets, manuals, register maps, protocol specs) into page-by-page Markdown with tables and OCR fallback | Python 3.9+; optional Tesseract + Poppler for OCR |
 
-The **ITECH power control** skill is maintained as a separate public repository (`itech-power-skill-public`) and is intentionally not duplicated here.
+The **ITECH power control** skill is maintained as a separate public repository: [Kayden-Lee-2025/itech-power-skill](https://github.com/Kayden-Lee-2025/itech-power-skill).
+
+## 中文快速开始
+
+### 1. 选择需要的 skill
+
+| 你的需求 | 使用的 skill |
+|---|---|
+| 让 AI 安全读图、导出网表、改图或做画布标注 | `lceda-online-edit`（需要 JLCEDA Pro / EasyEDA Pro 桌面端和 `lceda-pro` CLI） |
+| 投板前做四阶段原理图 + PCB 深度审板 | `lceda-pcb-review`（在线模式需要同时安装 `lceda-online-edit`） |
+| 原理图 QA、修 DRC、换符号、重排页面 | `easyeda-schematic-qa`（先安装官方 `easyeda-cli` 和 `easyeda-api`） |
+| 排查 MCU 偶发卡死、任务 stall、看门狗复位 | `embedded-stall-diagnosis` |
+| 把数据手册、协议或寄存器手册 PDF 转成可读 Markdown | `pdf-parser` |
+
+### 2. 一键安装（Agent Skills CLI）
+
+```bash
+# 一次安装整套技能（全局）
+npx skills add Kayden-Lee-2025/kayden-embedded-agent-skills -g -y
+
+# 只安装某几个
+npx skills add Kayden-Lee-2025/kayden-embedded-agent-skills \
+  --skill lceda-online-edit --skill lceda-pcb-review -g -y
+```
+
+### 3. 手动安装到 DeepSeek Harness
+
+```powershell
+git clone https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills.git
+Copy-Item -Recurse .\kayden-embedded-agent-skills\skills\lceda-online-edit "$env:DSH_HOME\skills\lceda-online-edit"
+Copy-Item -Recurse .\kayden-embedded-agent-skills\skills\lceda-pcb-review "$env:DSH_HOME\skills\lceda-pcb-review"
+```
+
+安装后在对话中直接说明任务即可，例如“用 lceda-pcb-review 审查当前打开的工程”或“用 embedded-stall-diagnosis 分析这个任务卡死”。DSH 会在下一次目录刷新或新会话中加载新技能。
 
 ## Provenance
 
@@ -60,6 +102,8 @@ python skills/embedded-stall-diagnosis/scripts/read-progress.py --help
 
 The two LCEDA test suites run fully offline with synthetic fixtures. Hardware-facing scripts are not exercised against a live board or a live EDA project by these tests.
 
+CI runs these checks automatically on every push and pull request — see [Actions](https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills/actions). Release notes are in [CHANGELOG.md](CHANGELOG.md) and [Releases](https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills/releases).
+
 ## Safety and privacy
 
 - Read the skill's `SKILL.md` and safety rules before letting an agent modify a real project or target.
@@ -70,7 +114,7 @@ The two LCEDA test suites run fully offline with synthetic fixtures. Hardware-fa
 
 ## Contributing
 
-Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. For changes to hardware-facing behaviour, include the tool versions and the actual evidence you observed.
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first, then use the [issue templates](https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills/issues/new/choose) or the [PR template](.github/pull_request_template.md). Look for [`good first issue`](https://github.com/Kayden-Lee-2025/kayden-embedded-agent-skills/labels/good%20first%20issue) tasks if you want a small place to start. For changes to hardware-facing behaviour, include the tool versions and the actual evidence you observed.
 
 ## Credits and third-party works
 
